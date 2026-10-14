@@ -1,0 +1,4 @@
+*.pdf
+.claude/
+serve.bat
+.vercel/
