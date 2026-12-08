@@ -306,3 +306,16 @@ th{background:var(--paper)}
   .p-desc,.p-feat,.p-hint{display:none}
   .p-meta{margin-bottom:1rem}
 }
+
+/* Bakanlık belge numaraları */
+.doc-nos{list-style:none;padding:0;margin:.6rem 0 0;display:grid;gap:.3rem}
+.doc-nos li{display:flex;flex-wrap:wrap;gap:.15rem .75rem;font-size:.92rem}
+.doc-nos span{min-width:6.5rem;color:var(--muted)}
+.doc-nos b{overflow-wrap:anywhere}
+
+/* Çok dar telefonlar */
+@media (max-width:420px){
+  .aud-list a{grid-template-columns:minmax(0,1fr)}
+  .aud-go{grid-column:1;grid-row:auto;justify-self:start}
+  .aud-desc{grid-row:auto}
+}
