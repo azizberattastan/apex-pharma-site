@@ -319,3 +319,13 @@ th{background:var(--paper)}
   .aud-go{grid-column:1;grid-row:auto;justify-self:start}
   .aud-desc{grid-row:auto}
 }
+
+/* Uluslararası kayıt ve belgeler */
+.intl{margin:1.75rem 0 1.5rem;padding:1.25rem 0 0;border-top:1px solid var(--line);max-width:58ch}
+.intl h3{font-size:1.15rem;letter-spacing:-.02em;margin-bottom:.75rem}
+.intl ul{list-style:none;padding:0;display:grid;gap:.75rem}
+.intl li{position:relative;padding-left:1.25rem;color:var(--muted);font-size:.98rem}
+.intl li::before{content:"";position:absolute;left:0;top:.7em;width:.5rem;height:2px;background:var(--gold)}
+.intl b{color:var(--text);font-weight:700}
+/* TİTCK listesinde ürün adları: büyük harf, koyu */
+.doc-nos span{color:var(--text);font-weight:700;letter-spacing:.04em}
