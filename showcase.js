@@ -1,149 +1,311 @@
+// 3B ürün sahnesi. Fikir: Codrops "Model Texture Transition and Procedural Radial Noise" (MIT).
+// - Arka plan: ürün değişince ürün renginde gürültülü bir halka dışarı yayılır.
+// - Kutu: yeni ürünün ambalajı, gürültülü bir sınırla alttan yukarı kutunun üzerine "boyanır";
+//   bu sırada kutu bir tur döner ve yeni ürünün ölçülerine dönüşür.
+// WebGL ya da bu modül yüklenemezse sahne, script.js'in gösterdiği kutu fotoğrafıyla çalışmaya devam eder.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { noise } from './noise.js';
 
-// Kutu ölçüleri (mm) PDF kesim planlarından: Maternix 52x87x52, Vigronex/Ova 140x92x70.
-const CFG = {
-  'Maternix': {
-    key: 'maternix', size: [52, 87, 52], top: '#702c90', bottom: '#ed4699', accent: '#a02a86', soft: '#f6e8f4',
-    who: 'Anne adayları ve anneler için',
-    desc: 'Günde 1 kapsülde Omega 3 (DHA ve EPA), Vitamin D3, B6, B12, folik asit, çinko, iyot ve zencefil ekstresini bir araya getiren günlük takviye edici gıda. Hamilelik ve emzirme döneminde kullanmadan önce doktorunuza danışınız.',
-    features: [
-      'Omega 3 yağ asitleri (DHA 35 mg, EPA 6,7 mg)',
-      'Zencefil ekstresi 50 mg',
-      'Vitamin D3 25 mcg, Vitamin B6, Vitamin B12',
-      'Folik asit 400 mcg, çinko ve iyot'
-    ]
-  },
-  'Vigronex': {
-    key: 'vigronex', size: [140, 92, 70], top: '#04245c', bottom: '#164b97', accent: '#1d4fa8', soft: '#e6edf9',
-    who: 'Erkekler için',
-    desc: 'Günde 1 saşede yüksek konsantrasyonlu astaksantin, L-karnitin, L-arjinin, Koenzim Q10, glutatyon, vitaminler, mineraller ve bitki ekstrelerini sunan, portakal aromalı günlük takviye edici gıda.',
-    features: [
-      'Astaksantin 8 mg (yüksek konsantrasyon)',
-      'L-karnitin 1000 mg, L-arjinin 750 mg',
-      'Koenzim Q10 50 mg, glutatyon 5 mg',
-      'Vitamin E, Vitamin C, çinko, selenyum ve bitki ekstreleri'
-    ]
-  },
-  'Ova Complex': {
-    key: 'ova', size: [140, 92, 70], top: '#6c102b', bottom: '#d6aeb0', accent: '#a3254f', soft: '#f8e9ee',
-    who: 'Kadınlar için',
-    desc: 'Günde 1 saşede miyo-inositol, Koenzim Q10, L-arjinin, vitaminler, mineraller ve bitki ekstrelerini bir araya getiren, portakal aromalı günlük takviye edici gıda.',
-    features: [
-      'Miyo-inositol 2000 mg',
-      'Koenzim Q10 100 mg, L-arjinin 500 mg',
-      'Vitamin C, Vitamin D3, Vitamin E, Vitamin B12, folik asit',
-      'Üzüm, turnera ve Kore ginsengi ekstreleri'
-    ]
-  }
-};
+const { products, stage } = window.APEX;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas = document.getElementById('pCanvas');
 
-const root = document.getElementById('showcase');
-const loader = new THREE.TextureLoader();
-const stages = [];
-
-function shadowTexture() {
-  const c = document.createElement('canvas'); c.width = c.height = 128;
-  const g = c.getContext('2d');
-  const r = g.createRadialGradient(64, 64, 4, 64, 64, 62);
-  r.addColorStop(0, 'rgba(0,0,0,.45)'); r.addColorStop(1, 'rgba(0,0,0,0)');
-  g.fillStyle = r; g.fillRect(0, 0, 128, 128);
-  return new THREE.CanvasTexture(c);
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+} catch (err) {
+  console.warn('WebGL yok, fotoğraf gösteriliyor.');
 }
 
-function tex(path, renderer) {
-  const t = loader.load(path);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  return t;
-}
+if (renderer) init();
 
-products.forEach((p, i) => {
-  const cfg = CFG[p.name];
-  const art = document.createElement('article');
-  art.className = 'show';
-  art.style.setProperty('--accent', cfg.accent);
-  art.style.setProperty('--soft', cfg.soft);
-  art.classList.add('reveal');
-  art.innerHTML = `
-    <div class="stage">
-      <canvas></canvas>
-      <span class="hint">Sürükleyerek çevirin</span>
-    </div>
-    <div class="info">
-      <span class="aud-tag">${cfg.who}</span>
-      <h3>${p.name}</h3>
-      <p class="desc">${cfg.desc}</p>
-      <ul class="feat">${cfg.features.map(f => `<li>${f}</li>`).join('')}</ul>
-      <dl class="meta">
-        <div><dt>İçindekiler</dt><dd>${p.ingredients}</dd></div>
-        <div><dt>Kullanım</dt><dd>${p.usage}</dd></div>
-        <div><dt>Ambalaj</dt><dd>${p.pack}</dd></div>
-        <div><dt>Onay No</dt><dd>${p.onay}</dd></div>
-      </dl>
-      <button class="btn" data-i="${i}">Besin değerleri tablosu</button>
-    </div>`;
-  root.appendChild(art);
-  art.querySelector('.btn').onclick = () => openModal(i);
-
-  const canvas = art.querySelector('canvas');
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+function init() {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.autoClear = false;
+
+  /* ---------- Arka plan: radyal gürültü halkası ---------- */
+  const bgScene = new THREE.Scene();
+  const bgCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const bgU = {
+    u_time: { value: 0 },
+    u_progress: { value: 0 },
+    u_aspect: { value: 1 },
+    u_color: { value: new THREE.Color(products[0].stage) },
+    u_prev: { value: new THREE.Color(products[0].stage) }
+  };
+  const bgMat = new THREE.ShaderMaterial({
+    uniforms: bgU,
+    depthWrite: false,
+    vertexShader: /* glsl */`
+      varying vec2 vUv;
+      void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+    fragmentShader: /* glsl */`
+      uniform float u_time;
+      uniform float u_progress;
+      uniform float u_aspect;
+      uniform vec3 u_color;
+      uniform vec3 u_prev;
+      varying vec2 vUv;
+      ${noise}
+      void main(){
+        // Halkanın merkezi kutunun durduğu yere yakın: masaüstünde sağda, telefonda üstte
+        vec2 center = u_aspect > 1.0 ? vec2(0.66, 0.5) : vec2(0.5, 0.64);
+        vec2 p = (vUv - center) * vec2(u_aspect, 1.0);
+        float dist = length(p);
+        float density = 1.8 - dist;
+        float n = cnoise(vec4(p * 34.0 * density, u_time * 0.6, 1.0));
+        float grain = fract(sin(dot(vUv, vec2(12.9898, 78.233) * 2000.0)) * 43758.5453);
+        float facets = n * 2.0;
+        float dots = smoothstep(0.1, 0.15, n);
+        float pattern = 1.0 - step(0.2, facets) * dots;
+
+        float radius = 1.6;
+        float outerP = clamp(1.1 * u_progress, 0.0, 1.0);
+        float innerP = clamp(1.1 * u_progress - 0.05, 0.0, 1.0);
+        float innerCircle = 1.0 - smoothstep((innerP - 0.4) * radius, innerP * radius, dist);
+        float outerCircle = 1.0 - smoothstep((outerP - 0.1) * radius, innerP * radius, dist);
+        float ring = max(outerCircle - innerCircle - (pattern + n) * 0.55, 0.0);
+
+        // Halka yeni ürünün renginde; zemindeki hafif ışık eskiden yeniye döner
+        vec3 col = u_color;
+        vec3 glowCol = mix(u_prev, u_color, smoothstep(0.0, 0.6, u_progress));
+        // Metnin durduğu tarafta (masaüstünde sol, telefonda alt) halkayı bastır
+        float textSide = u_aspect > 1.0 ? smoothstep(0.18, 0.55, vUv.x) : smoothstep(0.25, 0.6, vUv.y);
+        ring *= mix(0.18, 1.0, textSide);
+        vec3 ink = vec3(0.0080, 0.0066, 0.0116); // #16131c, lineer uzayda
+        vec3 base = ink + glowCol * 0.07 * (1.0 - smoothstep(0.0, 1.0, dist));
+        vec3 final = max(base + ring * col * 0.42 - vec3(grain * 0.004), 0.0);
+        gl_FragColor = vec4(final, 1.0);
+        #include <colorspace_fragment>
+      }`
+  });
+  bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), bgMat));
+
+  /* ---------- Kutu ---------- */
   const scene = new THREE.Scene();
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
-  camera.position.set(0, 0.25, 7.4);
+  camera.position.set(0, 0.2, 7.4);
   camera.lookAt(0, 0, 0);
-  const key = new THREE.DirectionalLight(0xffffff, 1.6);
-  key.position.set(3, 4, 5); scene.add(key);
-  scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+  const key = new THREE.DirectionalLight(0xffffff, 1.5);
+  key.position.set(3, 4, 5);
+  scene.add(key, new THREE.AmbientLight(0xffffff, 0.35));
 
-  const k = 2.4 / Math.max(...cfg.size);
-  const [w, h, d] = cfg.size.map(v => v * k);
-  const mat = n => new THREE.MeshStandardMaterial({ map: tex(`assets/${cfg.key}-${n}.jpg`, renderer), roughness: 0.42, metalness: 0.02 });
-  const flat = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.5 });
-  // BoxGeometry sırası: +x, -x, +y, -y, +z, -z
-  const box = new THREE.Mesh(new THREE.BoxGeometry(w, h, d),
-    [mat('right'), mat('left'), flat(cfg.top), flat(cfg.bottom), mat('front'), mat('back')]);
-  const group = new THREE.Group(); group.add(box); group.rotation.x = 0.1;
+  const loader = new THREE.TextureLoader();
+  const maxAniso = renderer.capabilities.getMaxAnisotropy();
+  const img = path => {
+    const t = loader.load(path);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = maxAniso;
+    return t;
+  };
+  const solid = hex => {
+    const c = document.createElement('canvas'); c.width = c.height = 4;
+    const g = c.getContext('2d'); g.fillStyle = hex; g.fillRect(0, 0, 4, 4);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  };
+  // BoxGeometry yüz sırası: +x, -x, +y, -y, +z, -z
+  const faces = products.map(p => [
+    img(`assets/${p.key}-right.jpg`), img(`assets/${p.key}-left.jpg`),
+    solid(p.top), solid(p.bottom),
+    img(`assets/${p.key}-front.jpg`), img(`assets/${p.key}-back.jpg`)
+  ]);
+  const dims = products.map(p => { const k = 2.4 / Math.max(...p.size); return new THREE.Vector3(...p.size.map(v => v * k)); });
+
+  const shared = {
+    u_time: { value: 0 },
+    u_progress: { value: 0 },
+    u_edge: { value: new THREE.Color(products[0].stage) }
+  };
+  const first = Math.max(0, stage.current);
+  const mats = faces[first].map((tex, f) => {
+    const m = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.42, metalness: 0.02 });
+    m.userData.mapB = { value: tex };
+    m.onBeforeCompile = shader => {
+      shader.uniforms.u_time = shared.u_time;
+      shader.uniforms.u_progress = shared.u_progress;
+      shader.uniforms.u_edge = shared.u_edge;
+      shader.uniforms.u_mapB = m.userData.mapB;
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying float vPosY;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvPosY = position.y + 0.5;');
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', `#include <common>
+          uniform float u_time;
+          uniform float u_progress;
+          uniform vec3 u_edge;
+          uniform sampler2D u_mapB;
+          varying float vPosY;
+          ${noise}`)
+        .replace('#include <map_fragment>', `
+          #ifdef USE_MAP
+            vec4 tA = texture2D(map, vMapUv);
+            vec4 tB = texture2D(u_mapB, vMapUv);
+            // Geçiş sınırı alttan yukarı ilerler; sınır gürültüyle yırtılır
+            float w = 0.32;
+            float front = mix(-w, 1.0 + w, u_progress);
+            float nz = 0.5 * (cnoise(vec4(vMapUv * 9.0, u_time * 0.35, 0.0)) + 1.0);
+            float d = (front - vPosY) / w + (nz - 0.5) * 1.3;
+            float mask = smoothstep(0.47, 0.53, d);
+            float edge = smoothstep(0.25, 0.5, d) * (1.0 - smoothstep(0.5, 0.75, d));
+            diffuseColor *= mix(tA, tB, mask);
+            diffuseColor.rgb += u_edge * edge * 1.1 * step(0.001, u_progress) * step(u_progress, 0.999);
+          #endif`);
+    };
+    return m;
+  });
+  const box = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), mats);
+  box.scale.copy(dims[first]);
+  const group = new THREE.Group();
+  group.add(box);
   scene.add(group);
 
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(Math.max(w, d) * 1.9, Math.max(w, d) * 1.9),
-    new THREE.MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false }));
-  shadow.rotation.x = -Math.PI / 2; shadow.position.y = -h / 2 - 0.03; scene.add(shadow);
+  // Yumuşak gölge
+  const sh = document.createElement('canvas'); sh.width = sh.height = 128;
+  const sg = sh.getContext('2d');
+  const rg = sg.createRadialGradient(64, 64, 4, 64, 64, 62);
+  rg.addColorStop(0, 'rgba(0,0,0,.55)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+  sg.fillStyle = rg; sg.fillRect(0, 0, 128, 128);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1),
+    new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sh), transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2;
+  scene.add(shadow);
 
-  const s = { canvas, renderer, scene, camera, group, visible: false, cur: 0.55, target: 0.55, auto: true, drag: false, idle: 0, lastX: 0 };
-  group.rotation.y = s.cur;
-  stages.push(s);
+  stage.el.classList.add('has3d');
 
-  // Sürüklerken döndürme durur; bırakınca kısa süre sonra kaldığı yerden dönmeye devam eder.
-  canvas.addEventListener('pointerdown', e => { s.drag = true; s.auto = false; clearTimeout(s.t); s.lastX = e.clientX; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointermove', e => { if (!s.drag) return; s.target += (e.clientX - s.lastX) * 0.012; s.lastX = e.clientX; });
-  const up = () => { s.drag = false; clearTimeout(s.t); s.t = setTimeout(() => s.auto = true, 700); };
-  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
-
-  new IntersectionObserver(([e]) => s.visible = e.isIntersecting, { threshold: 0.05 }).observe(canvas);
-});
-
-function resize(s) {
-  const { clientWidth: w, clientHeight: h } = s.canvas;
-  if (s.w !== w || s.h !== h) {
-    s.w = w; s.h = h;
-    s.renderer.setSize(w, h, false);
-    s.camera.aspect = w / h;
-    s.camera.updateProjectionMatrix();
+  /* ---------- Yerleşim ---------- */
+  const anchor = new THREE.Vector3();
+  let fit = 1, W = 0, H = 0;
+  function layout() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (w === W && h === H) return;
+    W = w; H = h;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    bgU.u_aspect.value = w / h;
+    const visH = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const visW = visH * camera.aspect;
+    if (camera.aspect > 1) { // masaüstü: kutu sağda, metin solda
+      anchor.set(visW * 0.2, -0.05, 0);
+      fit = Math.min(1, (visW * 0.34) / 2.4, (visH * 0.62) / 2.4);
+    } else { // telefon: kutu üstte, metin altta
+      anchor.set(0, visH * 0.2, 0);
+      fit = Math.min(0.8, (visW * 0.62) / 2.4, (visH * 0.38) / 2.4);
+    }
   }
+
+  /* ---------- Sürükleyerek çevirme (bırakınca yerine yaylanır) ---------- */
+  const drag = { on: false, x: 0, y: 0, sx: 0, sy: 0, t: 0, rx: 0, ry: 0, vx: 0, vy: 0 };
+  canvas.addEventListener('pointerdown', e => {
+    drag.on = true; drag.x = drag.sx = e.clientX; drag.y = drag.sy = e.clientY; drag.t = performance.now();
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!drag.on) return;
+    drag.ry += (e.clientX - drag.x) * 0.012;
+    drag.rx = THREE.MathUtils.clamp(drag.rx + (e.clientY - drag.y) * 0.006, -0.5, 0.5);
+    drag.x = e.clientX; drag.y = e.clientY;
+  });
+  const release = e => {
+    if (!drag.on) return;
+    drag.on = false;
+    const moved = Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy);
+    // Codrops'taki "her yere tıkla" gibi: kısa tıklama sonraki ürüne geçer
+    if (moved < 6 && performance.now() - drag.t < 350 && stage.current < products.length - 1) stage.go(stage.current + 1);
+  };
+  canvas.addEventListener('pointerup', release);
+  canvas.addEventListener('pointercancel', release);
+
+  /* ---------- Geçişler ---------- */
+  const easeInOut = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const easeOut = t => 1 - (1 - t) * (1 - t);
+  let shown = first, anim = null, bgAnim = null, spin = 0;
+  const DUR = reduceMotion ? 0.6 : 1.5;
+
+  function startBg(color, prev) {
+    bgU.u_prev.value.set(prev);
+    bgU.u_color.value.set(color);
+    bgAnim = { t0: performance.now(), dur: reduceMotion ? 0.8 : 2.2 };
+  }
+
+  function startTransition(to) {
+    const from = shown;
+    mats.forEach((m, f) => { m.userData.mapB.value = faces[to][f]; });
+    shared.u_edge.value.set(products[to].stage);
+    startBg(products[to].stage, products[from].stage);
+    anim = { from, to, t0: performance.now(), spin0: spin };
+  }
+
+  function finishTransition() {
+    const { to } = anim;
+    mats.forEach((m, f) => { m.map = faces[to][f]; });
+    shared.u_progress.value = 0;
+    box.scale.copy(dims[to]);
+    shown = to;
+    anim = null;
+    if (stage.current !== shown) startTransition(stage.current);
+  }
+
+  stage.onChange(i => { if (!anim && i !== shown) startTransition(i); });
+
+  /* ---------- Döngü ---------- */
+  let visible = false, introDone = false;
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible && !introDone) { introDone = true; startBg(products[shown].stage, products[shown].stage); }
+  }, { threshold: 0.01 }).observe(stage.el);
+
+  const clock = new THREE.Clock();
+  (function loop() {
+    requestAnimationFrame(loop);
+    const dt = Math.min(clock.getDelta(), 0.05);
+    if (!visible) return;
+    const t = clock.elapsedTime;
+    layout();
+    shared.u_time.value = t;
+    bgU.u_time.value = t;
+
+    if (bgAnim) {
+      const k = Math.min(1, (performance.now() - bgAnim.t0) / 1000 / bgAnim.dur);
+      bgU.u_progress.value = easeOut(k);
+      if (k >= 1) bgAnim = null;
+    }
+
+    if (anim) {
+      const k = Math.min(1, (performance.now() - anim.t0) / 1000 / DUR);
+      const e = easeInOut(k);
+      shared.u_progress.value = e;
+      box.scale.lerpVectors(dims[anim.from], dims[anim.to], e);
+      if (!reduceMotion) spin = anim.spin0 + e * Math.PI * 2;
+      if (k >= 1) finishTransition();
+    }
+
+    // Bırakınca yaylanarak öne dön
+    if (!drag.on) {
+      drag.vy += (-drag.ry * 60 - drag.vy * 9) * dt;
+      drag.vx += (-drag.rx * 60 - drag.vx * 9) * dt;
+      drag.ry += drag.vy * dt;
+      drag.rx += drag.vx * dt;
+    } else { drag.vx = drag.vy = 0; }
+
+    const sway = reduceMotion ? 0 : Math.sin(t * 0.45) * 0.35;
+    const bob = reduceMotion ? 0 : Math.sin(t * 1.1) * 0.07;
+    group.position.set(anchor.x, anchor.y + bob, 0);
+    group.scale.setScalar(fit);
+    group.rotation.set(0.12 + drag.rx, 0.55 + sway + spin + drag.ry, 0);
+
+    const s = box.scale;
+    shadow.position.set(anchor.x, anchor.y - (s.y / 2) * fit - 0.12, 0);
+    const span = Math.max(s.x, s.z) * fit * 1.9;
+    shadow.scale.set(span, span, 1);
+    shadow.material.opacity = 1 - bob * 2;
+
+    renderer.clear();
+    renderer.render(bgScene, bgCam);
+    renderer.render(scene, camera);
+  })();
 }
-
-(function loop() {
-  requestAnimationFrame(loop);
-  for (const s of stages) {
-    if (!s.visible) continue;
-    resize(s);
-    if (s.auto && !s.drag) s.target += 0.006;
-    s.cur += (s.target - s.cur) * 0.12;
-    s.group.rotation.y = s.cur;
-    s.renderer.render(s.scene, s.camera);
-  }
-})();

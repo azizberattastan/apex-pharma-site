@@ -5,23 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>APEX Pharma | Kiperin İlaç Gıda</title>
 <meta name="description" content="APEX Pharma - Kiperin İlaç Gıda San. ve Tic. Ltd. Şti. takviye edici gıda ürünleri: Maternix, Vigronex, Ova Complex.">
+<link rel="canonical" href="https://apex-pharma-site.vercel.app/">
+<meta name="theme-color" content="#16131c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="APEX Pharma">
+<meta property="og:title" content="APEX Pharma | Takviye edici gıdalar">
+<meta property="og:description" content="Maternix, Vigronex ve Ova Complex: Türkiye'de üretilen, onay numaralı takviye edici gıdalar.">
+<meta property="og:url" content="https://apex-pharma-site.vercel.app/">
+<meta property="og:image" content="https://apex-pharma-site.vercel.app/assets/video/hero-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="video" href="assets/video/hero.mp4" type="video/mp4">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a href="#top" class="logo">APEX<span>PHARMA</span></a>
-    <button class="burger" aria-label="Menü" onclick="document.body.classList.toggle('menu-open')">☰</button>
-    <nav>
+    <a href="#top" class="logo" aria-label="APEX Pharma ana sayfa">APEX<span>PHARMA</span></a>
+    <button class="burger" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="menu" id="burger"><span></span><span></span></button>
+    <nav id="menu">
       <a href="#hakkimizda">Hakkımızda</a>
-      <a href="#kimler-icin">Kimler İçin</a>
+      <a href="#kimler-icin">Kimler için</a>
       <a href="#urunler">Ürünler</a>
-      <a href="#kalite">Kalite</a>
-      <a href="#iletisim" class="btn small">İletişim</a>
+      <a href="#iletisim" class="btn btn-gold btn-sm">İletişim</a>
     </nav>
   </div>
 </header>
@@ -30,112 +41,141 @@
 
   <!-- KARŞILAMA -->
   <section class="hero">
-    <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+    <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/video/hero-poster.jpg" aria-hidden="true">
+      <source src="assets/video/hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero-scrim" aria-hidden="true"></div>
     <div class="wrap hero-in">
-      <p class="eyebrow">Kiperin'in güvencesi ile</p>
-      <h1>Günlük beslenmenizi <em>tamamlayan</em> takviye edici gıdalar</h1>
-      <p class="lead">APEX Pharma; vitamin, mineral ve bitkisel içerikleri özenle bir araya getiren, Türkiye'de üretilen takviye edici gıdalar sunar.</p>
+      <h1 class="hero-title"><span>Günlük beslenmenizi</span> <span>tamamlayan takviyeler</span></h1>
+      <p class="lead">Vitamin, mineral ve bitkisel içerikleri açık etiketle sunan, Türkiye'de üretilen takviye edici gıdalar.</p>
       <div class="cta">
-        <a href="#hakkimizda" class="btn gold">Bizi Tanıyın</a>
-        <a href="#urunler" class="btn ghost">Ürünlere Göz Atın</a>
+        <a href="#urunler" class="btn btn-gold">Ürünleri inceleyin</a>
+        <a href="#iletisim" class="btn btn-line">Bize ulaşın</a>
       </div>
-      <ul class="trust">
-        <li><b>TR</b> Türkiye'de üretim</li>
-        <li><b>3</b> onay numaralı ürün</li>
-        <li><b>İstanbul</b> kayıtlı üretici işletme</li>
-      </ul>
     </div>
+    <button class="video-toggle" id="videoToggle" type="button" aria-pressed="false">
+      <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg>
+      <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4a.6.6 0 0 0 .9.5l8.3-5.2a.6.6 0 0 0 0-1L5.4 2.3a.6.6 0 0 0-.9.5Z"/></svg>
+      <span id="videoToggleText">Videoyu durdur</span>
+    </button>
   </section>
 
   <!-- HAKKIMIZDA -->
-  <section id="hakkimizda" class="section">
-    <div class="wrap about">
-      <div class="reveal">
-        <p class="kicker">Hakkımızda</p>
-        <h2>Şeffaf içerik, sade ve güvenilir ürünler</h2>
+  <section id="hakkimizda" class="about">
+    <div class="wrap about-grid">
+      <div class="about-copy">
+        <p class="eyebrow">Hakkımızda</p>
+        <h2>Ne içtiğinizi tam olarak bilmeniz için açık etiket</h2>
         <p>Kiperin İlaç Gıda San. ve Tic. Ltd. Şti., İstanbul Küçükçekmece'de faaliyet gösteren kayıtlı bir gıda üreticisidir. APEX Pharma markası altında, günlük beslenmeyi vitamin, mineral ve bitkisel içeriklerle tamamlamak üzere formüle edilmiş takviye edici gıdalar üretir.</p>
-        <p>Ürünlerimizin her birinde içindekiler, miktarlar ve Beslenme Referans Değeri oranları açıkça yazılır; her ürün Takviye Edici Gıda Onay Numarası ile piyasaya sunulur. Amacımız, ne içtiğinizi tam olarak bilmenizi sağlamaktır.</p>
+        <p>Her ürünün ambalajında içindekiler, miktarlar ve Beslenme Referans Değeri oranları açıkça yazılır.</p>
       </div>
-      <div class="values reveal">
-        <div><i>01</i><h3>Açık etiket</h3><p>Etken madde, miktar ve %BRD bilgisi her ambalajda.</p></div>
-        <div><i>02</i><h3>Kayıtlı üretim</h3><p>Üretici İşletme Kayıt No: TR-34-K-265006</p></div>
-        <div><i>03</i><h3>Kolay kullanım</h3><p>Günde 1 kapsül veya 1 saşe; tek porsiyonluk pratik formlar.</p></div>
-      </div>
+      <dl class="facts">
+        <div>
+          <dt>Kayıtlı üretici</dt>
+          <dd>Üretici İşletme Kayıt No: <b>TR-34-K-265006</b></dd>
+        </div>
+        <div>
+          <dt>Onay numaralı ürünler</dt>
+          <dd>Maternix <b>027258</b>, Vigronex <b>027261</b>, Ova Complex <b>027260</b> Takviye Edici Gıda Onay Numaraları ile piyasaya sunulur.</dd>
+        </div>
+        <div>
+          <dt>Açık etiket</dt>
+          <dd>Etken madde, miktar ve %BRD bilgisi her ambalajda ve ürün bilgilerinde yer alır.</dd>
+        </div>
+        <div>
+          <dt>Kolay kullanım</dt>
+          <dd>Günde 1 kapsül veya 1 saşe. Tek porsiyonluk pratik formlar.</dd>
+        </div>
+      </dl>
     </div>
   </section>
 
   <!-- KİMLER İÇİN -->
-  <section id="kimler-icin" class="section tint">
+  <section id="kimler-icin" class="audience">
     <div class="wrap">
-      <div class="head reveal">
-        <p class="kicker">Kimler için, ne içerir?</p>
-        <h2>Her ihtiyaca uygun üç ayrı formül</h2>
-        <p class="sub">Ürünlerimiz günlük beslenmeyi tamamlamaya yönelik takviyelerdir. Hastalıkların önlenmesi veya tedavisi amacıyla kullanılamaz.</p>
+      <div class="aud-head">
+        <h2>Her ihtiyaca ayrı bir formül</h2>
+        <p>Ürünlerimiz günlük beslenmeyi tamamlamaya yönelik takviyelerdir. Hastalıkların önlenmesi veya tedavisi amacıyla kullanılamaz.</p>
       </div>
-      <div class="aud">
-        <article class="aud-card mx reveal">
-          <span class="chip">Anne adayları ve anneler için</span>
-          <h3>Maternix</h3>
-          <p>Omega 3 (DHA ve EPA), Vitamin D3, B6, B12, folik asit, çinko, iyot ve zencefil ekstresini günde 1 kapsülde bir araya getirir.</p>
-          <a href="#urunler">Ürünü incele →</a>
-        </article>
-        <article class="aud-card oc reveal">
-          <span class="chip">Kadınlar için</span>
-          <h3>Ova Complex</h3>
-          <p>Miyo-inositol 2000 mg, Koenzim Q10, L-arjinin, vitaminler ve bitki ekstrelerini günde 1 saşede sunar.</p>
-          <a href="#urunler">Ürünü incele →</a>
-        </article>
-        <article class="aud-card vx reveal">
-          <span class="chip">Erkekler için</span>
-          <h3>Vigronex</h3>
-          <p>Astaksantin 8 mg, L-karnitin, L-arjinin, Koenzim Q10, glutatyon, vitaminler ve bitki ekstrelerini günde 1 saşede sunar.</p>
-          <a href="#urunler">Ürünü incele →</a>
-        </article>
-      </div>
+      <ol class="aud-list">
+        <li style="--c:#c2357f">
+          <a href="#urunler" data-go="0">
+            <span class="aud-who">Anne adayları ve anneler için</span>
+            <span class="aud-name">Maternix</span>
+            <span class="aud-desc">Omega 3 (DHA ve EPA), Vitamin D3, B6, B12, folik asit, çinko, iyot ve zencefil ekstresi. Günde 1 kapsül.</span>
+            <span class="aud-go">Ürünü incele</span>
+          </a>
+        </li>
+        <li style="--c:#a3254f">
+          <a href="#urunler" data-go="2">
+            <span class="aud-who">Kadınlar için</span>
+            <span class="aud-name">Ova Complex</span>
+            <span class="aud-desc">Miyo-inositol 2000 mg, Koenzim Q10, L-arjinin, vitaminler ve bitki ekstreleri. Günde 1 saşe.</span>
+            <span class="aud-go">Ürünü incele</span>
+          </a>
+        </li>
+        <li style="--c:#1d4fa8">
+          <a href="#urunler" data-go="1">
+            <span class="aud-who">Erkekler için</span>
+            <span class="aud-name">Vigronex</span>
+            <span class="aud-desc">Astaksantin 8 mg, L-karnitin, L-arjinin, Koenzim Q10, glutatyon, vitaminler ve bitki ekstreleri. Günde 1 saşe.</span>
+            <span class="aud-go">Ürünü incele</span>
+          </a>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <!-- ÜRÜNLER -->
-  <section id="urunler" class="section">
-    <div class="wrap">
-      <div class="head reveal">
-        <p class="kicker">Ürünlerimiz</p>
-        <h2>Kutuları çevirin, içeriği inceleyin</h2>
-        <p class="sub">Kutuyu sürükleyerek çevirin. Yanında açıklama, içindekiler ve kullanım bilgisi yer alır.</p>
-      </div>
-      <div id="showcase"></div>
-    </div>
-  </section>
-
-  <!-- KALİTE -->
-  <section id="kalite" class="section dark">
-    <div class="wrap">
-      <div class="head reveal">
-        <p class="kicker">Kalite ve güvence</p>
-        <h2>Her kutuda aynı titizlik</h2>
-      </div>
-      <div class="cards3">
-        <div class="qcard reveal"><h3>Kayıtlı üretici</h3><p>Üretici İşletme Kayıt No: TR-34-K-265006</p></div>
-        <div class="qcard reveal"><h3>Onay numaralı ürünler</h3><p>Her ürünün Takviye Edici Gıda Onay Numarası ambalajında ve ürün sayfasında belirtilir.</p></div>
-        <div class="qcard reveal"><h3>Şeffaf etiket</h3><p>İçindekiler, miktarlar ve %BRD oranları açıkça paylaşılır.</p></div>
+  <!-- ÜRÜNLER: ekrana sabitlenen 3B sahne, kaydırdıkça ürün değişir -->
+  <section id="urunler" class="products" aria-label="Ürünlerimiz">
+    <div class="p-track" id="pTrack">
+      <div class="p-stage" id="pStage">
+        <canvas class="p-canvas" id="pCanvas" aria-hidden="true"></canvas>
+        <img class="p-still" id="pStill" src="assets/maternix-front.jpg" alt="">
+        <div class="p-ui">
+          <div class="p-top">
+            <p class="p-label">Ürünlerimiz</p>
+            <p class="p-count" aria-hidden="true"><b id="pIdx">01</b> / 03</p>
+          </div>
+          <div class="p-panels" id="pPanels" aria-live="polite"></div>
+          <div class="p-nav">
+            <button class="p-arrow" id="pPrev" type="button" aria-label="Önceki ürün"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+            <div class="p-dots" id="pDots"></div>
+            <button class="p-arrow" id="pNext" type="button" aria-label="Sonraki ürün"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+          </div>
+        </div>
+        <p class="p-hint" id="pHint">Kutuyu sürükleyerek çevirin. Sonraki ürün için kaydırın.</p>
       </div>
     </div>
   </section>
 
   <!-- İLETİŞİM -->
-  <section id="iletisim" class="section">
-    <div class="wrap about">
-      <div class="reveal">
-        <p class="kicker">İletişim</p>
+  <section id="iletisim" class="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-copy">
         <h2>Bize ulaşın</h2>
-        <p><b>Kiperin İlaç Gıda San. ve Tic. Ltd. Şti.</b><br>Mehmet Akif Mah. Bahariye Cad. No: 22<br>Küçükçekmece / İstanbul</p>
-        <p>Telefon: <a class="link" href="tel:+905435059189">0543 505 91 89</a><br>E-posta: <a class="link" href="mailto:pharmapeks@gmail.com">pharmapeks@gmail.com</a></p>
+        <p>Ürünlerimiz, satış noktaları veya iş birliği için yazın; en kısa sürede dönüş yapalım.</p>
+        <address>
+          <b>Kiperin İlaç Gıda San. ve Tic. Ltd. Şti.</b><br>
+          Mehmet Akif Mah. Bahariye Cad. No: 22<br>
+          Küçükçekmece / İstanbul
+        </address>
+        <p class="contact-lines">
+          <a href="tel:+905435059189">0543 505 91 89</a>
+          <a href="mailto:pharmapeks@gmail.com">pharmapeks@gmail.com</a>
+        </p>
       </div>
-      <form class="form reveal" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Teşekkürler, mesajınız alındı (demo)';">
-        <input required placeholder="Adınız Soyadınız">
-        <input required type="email" placeholder="E-posta">
-        <textarea required rows="4" placeholder="Mesajınız"></textarea>
-        <button class="btn">Gönder</button>
+      <form class="form" id="contactForm">
+        <label class="field"><span>Adınız soyadınız</span><input required name="ad_soyad" autocomplete="name"></label>
+        <div class="field-row">
+          <label class="field"><span>E-posta</span><input required name="email" type="email" autocomplete="email"></label>
+          <label class="field"><span>Telefon <i>(isteğe bağlı)</i></span><input name="telefon" type="tel" autocomplete="tel"></label>
+        </div>
+        <label class="field"><span>Mesajınız</span><textarea required name="mesaj" rows="4"></textarea></label>
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="consent"><input type="checkbox" name="kvkk_onay" value="Evet" required> <span><a href="kvkk.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>'ni okudum; mesajıma dönüş yapılması amacıyla iletişim bilgilerimin işlenmesini kabul ediyorum.</span></label>
+        <button class="btn btn-gold" type="submit">Mesajı gönder</button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>
@@ -144,18 +184,21 @@
 <footer>
   <div class="wrap">
     <p class="warn"><b>İlaç değildir.</b> Hastalıkların önlenmesi veya tedavi edilmesi amacıyla kullanılamaz. Tavsiye edilen günlük porsiyonu aşmayınız. Takviye edici gıdalar normal beslenmenin yerine geçmez; yeterli ve dengeli bir diyet ile tüketilmelidir. Hamilelik ve emzirme döneminde, hastalık sırasında veya ilaç kullanımı durumlarında doktorunuza danışınız.</p>
-    <p class="copy">© <span id="yr"></span> APEX Pharma · Kiperin İlaç Gıda San. ve Tic. Ltd. Şti.</p>
+    <div class="foot-row">
+      <p>© <span id="yr"></span> APEX Pharma, Kiperin İlaç Gıda San. ve Tic. Ltd. Şti.</p>
+      <a href="kvkk.html">KVKK Aydınlatma Metni</a>
+    </div>
   </div>
 </footer>
 
 <div class="dock" aria-label="Hızlı iletişim">
-  <a href="tel:+905435059189">📞 Ara</a>
-  <a href="mailto:pharmapeks@gmail.com">✉️ E-posta</a>
+  <a href="tel:+905435059189">Ara</a>
+  <a href="mailto:pharmapeks@gmail.com">E-posta</a>
   <a href="#urunler">Ürünler</a>
 </div>
 
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
-  <div class="modal-box" id="modalBox"></div>
+<div class="modal" id="modal">
+  <div class="modal-box" id="modalBox" role="dialog" aria-modal="true" aria-label="Ürün bilgileri"></div>
 </div>
 
 <script type="importmap">

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://apex-pharma-site.vercel.app/sitemap.xml
