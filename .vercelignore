@@ -1,3 +1,4 @@
 *.pdf
 .claude
 serve.bat
+tools

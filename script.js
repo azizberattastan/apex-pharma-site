@@ -147,7 +147,7 @@ products.forEach((p, i) => {
       <div><dt>Ambalaj</dt><dd>${p.pack}</dd></div>
       <div><dt>Onay No</dt><dd>${p.onay}</dd></div>
     </dl>
-    <button class="btn btn-gold" type="button">Ürün bilgilerini açın</button>`;
+    <div class="p-actions"><button class="btn btn-gold" type="button">Ürün bilgilerini açın</button><a class="p-link" href="/${p.key === 'ova' ? 'ova-complex' : p.key}">Ürün sayfası</a></div>`;
   art.querySelector('.btn').onclick = () => openModal(i);
   panels.appendChild(art);
 
@@ -173,7 +173,7 @@ function setProduct(i) {
   [...panels.children].forEach((el, k) => {
     el.classList.toggle('on', k === i);
     el.setAttribute('aria-hidden', k === i ? 'false' : 'true');
-    el.querySelector('.btn').tabIndex = k === i ? 0 : -1;
+    el.querySelectorAll('.btn, .p-link').forEach(b => b.tabIndex = k === i ? 0 : -1);
   });
   [...dots.children].forEach((el, k) => el.setAttribute('aria-current', k === i ? 'true' : 'false'));
   document.getElementById('pIdx').textContent = String(i + 1).padStart(2, '0');
