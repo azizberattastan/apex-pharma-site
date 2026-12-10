@@ -34,17 +34,17 @@ for (const p of products) {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Product',
-        '@id': `${url}#product`,
-        name: p.name,
-        description: `${p.subtitle}. ${p.desc}`,
-        image: ['front', 'back', 'left', 'right'].map(n => SITE + img(n)),
-        gtin13: p.barcode.replace(/\s/g, ''),
-        sku: p.barcode.replace(/\s/g, ''),
-        category: 'Takviye edici gıda',
+        // Fiyat bilgisi olmadığı için Google'ın "ürün snippet'i" (Product) yerine WebPage kullanılır
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
         url,
-        brand: { '@type': 'Brand', name: 'APEX Pharma' },
-        manufacturer: { '@type': 'Organization', name: 'Kiperin İlaç Gıda San. ve Tic. Ltd. Şti.' }
+        name: title,
+        description: desc,
+        inLanguage: 'tr-TR',
+        primaryImageOfPage: { '@type': 'ImageObject', url: SITE + img('front') },
+        isPartOf: { '@id': `${SITE}/#website` },
+        about: { '@type': 'Thing', name: `${p.name} takviye edici gıda`, description: p.subtitle },
+        publisher: { '@id': `${SITE}/#organization` }
       },
       {
         '@type': 'BreadcrumbList',

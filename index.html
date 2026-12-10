@@ -34,7 +34,13 @@
       "name": "APEX Pharma",
       "legalName": "APEX Pharma Sağlık Ürünleri Sanayi Ticaret Limited Şirketi",
       "taxID": "0711061663",
-      "address": { "@type": "PostalAddress", "streetAddress": "Seyrantepe Sanayi Mah. Elazığ Blv. Ceysa Twin Towers C-Blok No: 47 C İç Kapı No: 34", "addressLocality": "Yenişehir", "addressRegion": "Diyarbakır", "addressCountry": "TR" },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Seyrantepe Sanayi Mah. Elazığ Blv. Ceysa Twin Towers C-Blok No: 47 C İç Kapı No: 34",
+        "addressLocality": "Yenişehir",
+        "addressRegion": "Diyarbakır",
+        "addressCountry": "TR"
+      },
       "url": "https://www.apexpharma.com.tr/",
       "logo": "https://www.apexpharma.com.tr/assets/logo-apex.png",
       "email": "pharmapeks@gmail.com",
@@ -53,40 +59,34 @@
       "url": "https://www.apexpharma.com.tr/",
       "name": "APEX Pharma",
       "inLanguage": "tr-TR",
-      "publisher": { "@id": "https://www.apexpharma.com.tr/#organization" }
+      "publisher": {
+        "@id": "https://www.apexpharma.com.tr/#organization"
+      }
     },
     {
-      "@type": "Product",
-      "name": "Maternix",
-      "url": "https://www.apexpharma.com.tr/maternix",
-      "description": "Folik Asit, Vitamin D3, Vitamin B6, Vitamin B12, Çinko, İyot, Balık Yağı İçeren Takviye Edici Gıda. 30 kapsül.",
-      "image": "https://www.apexpharma.com.tr/assets/maternix-front.jpg",
-      "gtin13": "8685035174685",
-      "category": "Takviye edici gıda",
-      "brand": { "@type": "Brand", "name": "APEX Pharma" },
-      "manufacturer": { "@type": "Organization", "name": "Kiperin İlaç Gıda San. ve Tic. Ltd. Şti." }
-    },
-    {
-      "@type": "Product",
-      "name": "Vigronex",
-      "url": "https://www.apexpharma.com.tr/vigronex",
-      "description": "L-arjinin, Astaksantin, L-Karnitin, Vitamin E, Koenzim Q10, Glutatyon ve Bitki Ekstreleri içeren Takviye Edici Gıda. 30 saşe.",
-      "image": "https://www.apexpharma.com.tr/assets/vigronex-front.jpg",
-      "gtin13": "8685035174692",
-      "category": "Takviye edici gıda",
-      "brand": { "@type": "Brand", "name": "APEX Pharma" },
-      "manufacturer": { "@type": "Organization", "name": "Kiperin İlaç Gıda San. ve Tic. Ltd. Şti." }
-    },
-    {
-      "@type": "Product",
-      "name": "Ova Complex",
-      "url": "https://www.apexpharma.com.tr/ova-complex",
-      "description": "Miyo İnositol, L-arjinin, Koenzim Q10, Vitamin B12, Vitamin E, Folik Asit ve Bitki Ekstreleri İçeren Takviye Edici Gıda. 30 saşe.",
-      "image": "https://www.apexpharma.com.tr/assets/ova-front.jpg",
-      "gtin13": "8685035174708",
-      "category": "Takviye edici gıda",
-      "brand": { "@type": "Brand", "name": "APEX Pharma" },
-      "manufacturer": { "@type": "Organization", "name": "Kiperin İlaç Gıda San. ve Tic. Ltd. Şti." }
+      "@type": "ItemList",
+      "@id": "https://www.apexpharma.com.tr/#urunler",
+      "name": "APEX Pharma ürünleri",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Maternix",
+          "url": "https://www.apexpharma.com.tr/maternix"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Vigronex",
+          "url": "https://www.apexpharma.com.tr/vigronex"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Ova Complex",
+          "url": "https://www.apexpharma.com.tr/ova-complex"
+        }
+      ]
     }
   ]
 }
