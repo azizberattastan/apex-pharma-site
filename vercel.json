@@ -34,6 +34,17 @@
   ],
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "apex-pharma-site.vercel.app"
+        }
+      ],
+      "destination": "https://www.apexpharma.com.tr/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
