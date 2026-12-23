@@ -82,7 +82,7 @@ for (const p of products) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=1224">
 <script type="application/ld+json">
 ${JSON.stringify(ld, null, 2)}
 </script>
@@ -104,11 +104,12 @@ ${JSON.stringify(ld, null, 2)}
 
     <section class="pp-hero">
       <div class="pp-gallery">
-        <img class="pp-main-img" src="${img('front')}" alt="${esc(p.name)} kutusu ön yüz" width="700" height="700">
+        <button class="pp-zoom" type="button" aria-label="Görseli büyüt">
+          <img class="pp-main-img" src="${img('front')}" alt="${esc(p.name)} kutusu ön yüz" width="700" height="700">
+          <span class="pp-zoom-tag" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5M7 5v4M5 7h4"/></svg>Büyüt</span>
+        </button>
         <div class="pp-thumbs">
-          <img src="${img('back')}" alt="${esc(p.name)} kutusu arka yüz, içindekiler ve besin değerleri" loading="lazy">
-          <img src="${img('left')}" alt="${esc(p.name)} kutusu sol yan yüz" loading="lazy">
-          <img src="${img('right')}" alt="${esc(p.name)} kutusu sağ yan yüz" loading="lazy">
+${[['front', 'ön yüz'], ['left', 'içindekiler ve besin değerleri'], ['right', 'uyarılar, üretici bilgisi ve barkod']].map(([s, t], k) => `          <button class="pp-thumb" type="button" data-src="${img(s)}" data-alt="${esc(p.name)} kutusu, ${t}" aria-label="${esc(p.name)} kutusu, ${t}" aria-current="${k === 0}"><img src="${img(s)}" alt=""${k ? ' loading="lazy"' : ''}></button>`).join('\n')}
         </div>
       </div>
       <div class="pp-intro">
@@ -173,6 +174,7 @@ ${others.map(o => `        <li style="--c:${o.accent}"><a href="/${SLUG[o.name]}
   </div>
 </footer>
 <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+<script src="/gallery.js?v=1224" defer></script>
 </body>
 </html>
 `;

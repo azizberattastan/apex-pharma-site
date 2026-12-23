@@ -130,6 +130,9 @@ const stage = {
     window.scrollTo({ top: top + len * (i + 0.5) / products.length, behavior: reduceMotion ? 'auto' : 'smooth' });
   }
 };
+// Kutuya (ya da fotoğrafına) tıklayınca ürün bilgileri açılır
+stage.open = i => openModal(i);
+document.getElementById('pStill').onclick = () => openModal(stage.current);
 window.APEX = { products, stage };
 
 const panels = document.getElementById('pPanels');
@@ -250,6 +253,8 @@ contactForm.addEventListener('submit', async e => {
 
 /* ---------- Ürün bilgileri penceresi ---------- */
 const modal = document.getElementById('modal');
+// Kutunun arka yüzü ön yüzle aynı baskı olduğu için galeride yer almaz
+const SHOTS = [['front', 'ön yüz'], ['left', 'içindekiler ve besin değerleri'], ['right', 'uyarılar, üretici bilgisi ve barkod']];
 let lastFocus = null;
 function openModal(i) {
   const p = products[i];
@@ -260,6 +265,7 @@ function openModal(i) {
       <h3>${p.name}</h3><p>${p.subtitle}</p>
     </div>
     <div class="m-body">
+      <div class="m-shots">${SHOTS.map(([s, t]) => `<button class="m-shot" type="button" data-zoom="assets/${p.key}-${s}.jpg" data-alt="${p.name} kutusu, ${t}" aria-label="${p.name} kutusu, ${t}: büyüt"><img src="assets/${p.key}-${s}.jpg" alt="" loading="lazy"></button>`).join('')}</div>
       <p><b>Ambalaj:</b> ${p.pack}<br><b>Takviye Edici Gıda Onay No:</b> ${p.onay}<br><b>Kullanıcı grubu:</b> 11 yaş ve üzeri yetişkinler</p>
       <h4>Kullanım şekli</h4><p>${p.usage}</p>
       <h4>İçindekiler</h4><p>${p.ingredients}</p>
@@ -269,6 +275,7 @@ function openModal(i) {
       <p class="note">${NOTE}</p>
       <p class="note"><b>İlaç değildir.</b> Tavsiye edilen günlük porsiyonu aşmayınız. Hamilelik ve emzirme döneminde, hastalık sırasında veya ilaç kullanımı durumlarında doktorunuza danışınız. Serin ve kuru yerde, 25°C altında saklayınız. Çocukların ulaşamayacağı yerde saklayınız.</p>
     </div>`;
+  document.getElementById('modalBox').scrollTop = 0;
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
   modal.querySelector('.m-x').focus();

@@ -21,7 +21,9 @@ try {
 if (renderer) init();
 
 function init() {
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  // Çözünürlük cihaz yavaş kalırsa kendiliğinden düşer (aşağıdaki döngüde)
+  let ratio = Math.min(devicePixelRatio, innerWidth < 861 ? 1.5 : 1.75);
+  renderer.setPixelRatio(ratio);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.autoClear = false;
 
@@ -202,7 +204,7 @@ function init() {
   const drag = { on: false, x: 0, y: 0, sx: 0, sy: 0, t: 0, rx: 0, ry: 0, vx: 0, vy: 0 };
   canvas.addEventListener('pointerdown', e => {
     drag.on = true; drag.x = drag.sx = e.clientX; drag.y = drag.sy = e.clientY; drag.t = performance.now();
-    canvas.setPointerCapture(e.pointerId);
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* yakalanamayan işaretçi: sürükleme yine çalışır */ }
   });
   canvas.addEventListener('pointermove', e => {
     if (!drag.on) return;
@@ -210,21 +212,35 @@ function init() {
     drag.rx = THREE.MathUtils.clamp(drag.rx + (e.clientY - drag.y) * 0.006, -0.5, 0.5);
     drag.x = e.clientX; drag.y = e.clientY;
   });
-  const release = e => {
+  // Kutunun üstünde mi? (tıklama ve imleç için)
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  const overBox = e => {
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    return ray.intersectObject(box).length > 0;
+  };
+  let hover = false, hov = 0;
+  canvas.addEventListener('pointermove', e => {
+    if (drag.on || e.pointerType === 'touch') return;
+    hover = overBox(e);
+    canvas.classList.toggle('over', hover);
+  });
+  canvas.addEventListener('pointerleave', () => { hover = false; canvas.classList.remove('over'); });
+  canvas.addEventListener('pointerup', e => {
     if (!drag.on) return;
     drag.on = false;
     const moved = Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy);
-    // Codrops'taki "her yere tıkla" gibi: kısa tıklama sonraki ürüne geçer
-    if (moved < 6 && performance.now() - drag.t < 350 && stage.current < products.length - 1) stage.go(stage.current + 1);
-  };
-  canvas.addEventListener('pointerup', release);
-  canvas.addEventListener('pointercancel', release);
+    // Kutuya kısa tıklama (ya da dokunma) ürün bilgilerini açar; sürükleme yalnızca çevirir
+    if (moved < 8 && performance.now() - drag.t < 500 && overBox(e)) stage.open(stage.current);
+  });
+  canvas.addEventListener('pointercancel', () => { drag.on = false; });
 
   /* ---------- Geçişler ---------- */
   const easeInOut = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const easeOut = t => 1 - (1 - t) * (1 - t);
   let shown = first, anim = null, bgAnim = null, spin = 0;
-  const DUR = reduceMotion ? 0.6 : 1.5;
+  const DUR = reduceMotion ? 0.6 : 1.2;
 
   function startBg(color, prev) {
     bgU.u_prev.value.set(prev);
@@ -260,10 +276,20 @@ function init() {
   }, { threshold: 0.01 }).observe(stage.el);
 
   const clock = new THREE.Clock();
+  let fSum = 0, fN = 0;
   (function loop() {
     requestAnimationFrame(loop);
-    const dt = Math.min(clock.getDelta(), 0.05);
+    const raw = clock.getDelta();
+    const dt = Math.min(raw, 0.05);
     if (!visible) return;
+    // Kareler 24 ms'yi aşıyorsa (yaklaşık 40 kare/sn altı) çözünürlüğü bir kademe düşür
+    if (ratio > 1 && raw < 0.1) {
+      fSum += raw;
+      if (++fN === 45) {
+        if (fSum / fN > 0.024) { ratio = Math.max(1, ratio - 0.25); renderer.setPixelRatio(ratio); W = 0; }
+        fSum = fN = 0;
+      }
+    }
     const t = clock.elapsedTime;
     layout();
     shared.u_time.value = t;
@@ -295,7 +321,8 @@ function init() {
     const sway = reduceMotion ? 0 : Math.sin(t * 0.45) * 0.35;
     const bob = reduceMotion ? 0 : Math.sin(t * 1.1) * 0.07;
     group.position.set(anchor.x, anchor.y + bob, 0);
-    group.scale.setScalar(fit);
+    hov += ((hover && !drag.on ? 1 : 0) - hov) * Math.min(1, dt * 10);
+    group.scale.setScalar(fit * (1 + 0.045 * hov));
     group.rotation.set(0.12 + drag.rx, 0.55 + sway + spin + drag.ry, 0);
 
     const s = box.scale;

@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=1224">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -95,11 +95,14 @@
 
     <section class="pp-hero">
       <div class="pp-gallery">
-        <img class="pp-main-img" src="/assets/maternix-front.jpg" alt="Maternix kutusu ön yüz" width="700" height="700">
+        <button class="pp-zoom" type="button" aria-label="Görseli büyüt">
+          <img class="pp-main-img" src="/assets/maternix-front.jpg" alt="Maternix kutusu ön yüz" width="700" height="700">
+          <span class="pp-zoom-tag" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5M7 5v4M5 7h4"/></svg>Büyüt</span>
+        </button>
         <div class="pp-thumbs">
-          <img src="/assets/maternix-back.jpg" alt="Maternix kutusu arka yüz, içindekiler ve besin değerleri" loading="lazy">
-          <img src="/assets/maternix-left.jpg" alt="Maternix kutusu sol yan yüz" loading="lazy">
-          <img src="/assets/maternix-right.jpg" alt="Maternix kutusu sağ yan yüz" loading="lazy">
+          <button class="pp-thumb" type="button" data-src="/assets/maternix-front.jpg" data-alt="Maternix kutusu, ön yüz" aria-label="Maternix kutusu, ön yüz" aria-current="true"><img src="/assets/maternix-front.jpg" alt=""></button>
+          <button class="pp-thumb" type="button" data-src="/assets/maternix-left.jpg" data-alt="Maternix kutusu, içindekiler ve besin değerleri" aria-label="Maternix kutusu, içindekiler ve besin değerleri" aria-current="false"><img src="/assets/maternix-left.jpg" alt="" loading="lazy"></button>
+          <button class="pp-thumb" type="button" data-src="/assets/maternix-right.jpg" data-alt="Maternix kutusu, uyarılar, üretici bilgisi ve barkod" aria-label="Maternix kutusu, uyarılar, üretici bilgisi ve barkod" aria-current="false"><img src="/assets/maternix-right.jpg" alt="" loading="lazy"></button>
         </div>
       </div>
       <div class="pp-intro">
@@ -174,5 +177,6 @@
   </div>
 </footer>
 <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+<script src="/gallery.js?v=1224" defer></script>
 </body>
 </html>
