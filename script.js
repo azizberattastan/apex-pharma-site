@@ -161,6 +161,24 @@ products.forEach((p, i) => {
   d.onclick = () => stage.go(i);
   dots.appendChild(d);
 });
+// Kısa ekranlarda ürün yazısı alttaki oklara taşmasın: sığana kadar ayrıntı azaltılır (masaüstü)
+const wideStage = matchMedia('(min-width:861px)');
+function fitPanels() {
+  const cl = stage.el.classList;
+  cl.remove('fit-1', 'fit-2', 'fit-3');
+  if (!wideStage.matches) return;
+  for (let level = 0; level <= 3; level++) {
+    if (level) cl.add('fit-' + level);
+    const tallest = Math.max(...[...panels.children].map(el => el.offsetHeight));
+    if (tallest <= panels.clientHeight - 28) break;
+  }
+}
+// Alanın gerçek boyu değişince yeniden ölç (pencere boyutu, adres çubuğu, yakınlaştırma)
+if (window.ResizeObserver) new ResizeObserver(fitPanels).observe(panels);
+addEventListener('resize', fitPanels);
+addEventListener('load', fitPanels);
+if (document.fonts) document.fonts.ready.then(fitPanels);
+fitPanels();
 document.getElementById('pPrev').onclick = () => stage.go(stage.current - 1);
 document.getElementById('pNext').onclick = () => stage.go(stage.current + 1);
 document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => {
