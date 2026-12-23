@@ -112,9 +112,9 @@
     <a href="#top" class="logo" aria-label="APEX Pharma ana sayfa"><img src="/assets/logo-nav-navy.png" alt="APEX Pharma" width="196" height="40"></a>
     <button class="burger" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="menu" id="burger"><span></span><span></span></button>
     <nav id="menu">
-      <a href="#hakkimizda">Hakkımızda</a>
-      <a href="#kimler-icin">Kimler için</a>
       <a href="#urunler">Ürünler</a>
+      <a href="#kimler-icin">Kimler için</a>
+      <a href="#hakkimizda">Hakkımızda</a>
       <a href="#iletisim" class="btn btn-gold btn-sm">İletişim</a>
     </nav>
   </div>
@@ -143,6 +143,65 @@
       <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4a.6.6 0 0 0 .9.5l8.3-5.2a.6.6 0 0 0 0-1L5.4 2.3a.6.6 0 0 0-.9.5Z"/></svg>
       <span id="videoToggleText">Videoyu durdur</span>
     </button>
+  </section>
+
+  <!-- ÜRÜNLER: ekrana sabitlenen 3B sahne, kaydırdıkça ürün değişir -->
+  <section id="urunler" class="products" aria-label="Ürünlerimiz">
+    <div class="p-track" id="pTrack">
+      <div class="p-stage" id="pStage">
+        <canvas class="p-canvas" id="pCanvas" aria-hidden="true"></canvas>
+        <img class="p-still" id="pStill" src="assets/maternix-front.jpg" alt="">
+        <div class="p-ui">
+          <div class="p-top">
+            <p class="p-label">Ürünlerimiz</p>
+            <p class="p-count" aria-hidden="true"><b id="pIdx">01</b> / 03</p>
+          </div>
+          <div class="p-panels" id="pPanels" aria-live="polite"></div>
+          <div class="p-nav">
+            <button class="p-arrow" id="pPrev" type="button" aria-label="Önceki ürün"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+            <div class="p-dots" id="pDots"></div>
+            <button class="p-arrow" id="pNext" type="button" aria-label="Sonraki ürün"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+          </div>
+        </div>
+        <p class="p-hint" id="pHint">Kutuyu sürükleyerek çevirin. Sonraki ürün için kaydırın.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KİMLER İÇİN -->
+  <section id="kimler-icin" class="audience">
+    <div class="wrap">
+      <div class="aud-head">
+        <h2>Her ihtiyaca ayrı bir formül</h2>
+        <p>Ürünlerimiz günlük vitaminleri tamamlamaya yönelik takviyelerdir. Hastalıkların önlenmesi veya tedavisi amacıyla kullanılamaz.</p>
+      </div>
+      <ol class="aud-list">
+        <li style="--c:#c2357f">
+          <a href="/maternix">
+            <span class="aud-who">Anne adayları ve anneler için</span>
+            <span class="aud-name">Maternix</span>
+            <span class="aud-desc">Omega 3 (DHA ve EPA), Vitamin D3, B6, B12, folik asit, çinko, iyot ve zencefil ekstresi. Günde 1 kapsül.</span>
+            <span class="aud-go">Ürün sayfası</span>
+          </a>
+        </li>
+        <li style="--c:#a3254f">
+          <a href="/ova-complex">
+            <span class="aud-who">Kadınlar için</span>
+            <span class="aud-name">Ova Complex</span>
+            <span class="aud-desc">Miyo-inositol 2000 mg, Koenzim Q10, L-arjinin, vitaminler ve bitki ekstreleri. Günde 1 saşe.</span>
+            <span class="aud-go">Ürün sayfası</span>
+          </a>
+        </li>
+        <li style="--c:#1d4fa8">
+          <a href="/vigronex">
+            <span class="aud-who">Erkekler için</span>
+            <span class="aud-name">Vigronex</span>
+            <span class="aud-desc">Astaksantin 8 mg, L-karnitin, L-arjinin, Koenzim Q10, glutatyon, vitaminler ve bitki ekstreleri. Günde 1 saşe.</span>
+            <span class="aud-go">Ürün sayfası</span>
+          </a>
+        </li>
+      </ol>
+    </div>
   </section>
 
   <!-- HAKKIMIZDA -->
@@ -189,65 +248,6 @@
           <dd>Günde 1 kapsül veya 1 saşe. Tek porsiyonluk pratik formlar.</dd>
         </div>
       </dl>
-    </div>
-  </section>
-
-  <!-- KİMLER İÇİN -->
-  <section id="kimler-icin" class="audience">
-    <div class="wrap">
-      <div class="aud-head">
-        <h2>Her ihtiyaca ayrı bir formül</h2>
-        <p>Ürünlerimiz günlük vitaminleri tamamlamaya yönelik takviyelerdir. Hastalıkların önlenmesi veya tedavisi amacıyla kullanılamaz.</p>
-      </div>
-      <ol class="aud-list">
-        <li style="--c:#c2357f">
-          <a href="/maternix">
-            <span class="aud-who">Anne adayları ve anneler için</span>
-            <span class="aud-name">Maternix</span>
-            <span class="aud-desc">Omega 3 (DHA ve EPA), Vitamin D3, B6, B12, folik asit, çinko, iyot ve zencefil ekstresi. Günde 1 kapsül.</span>
-            <span class="aud-go">Ürün sayfası</span>
-          </a>
-        </li>
-        <li style="--c:#a3254f">
-          <a href="/ova-complex">
-            <span class="aud-who">Kadınlar için</span>
-            <span class="aud-name">Ova Complex</span>
-            <span class="aud-desc">Miyo-inositol 2000 mg, Koenzim Q10, L-arjinin, vitaminler ve bitki ekstreleri. Günde 1 saşe.</span>
-            <span class="aud-go">Ürün sayfası</span>
-          </a>
-        </li>
-        <li style="--c:#1d4fa8">
-          <a href="/vigronex">
-            <span class="aud-who">Erkekler için</span>
-            <span class="aud-name">Vigronex</span>
-            <span class="aud-desc">Astaksantin 8 mg, L-karnitin, L-arjinin, Koenzim Q10, glutatyon, vitaminler ve bitki ekstreleri. Günde 1 saşe.</span>
-            <span class="aud-go">Ürün sayfası</span>
-          </a>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ÜRÜNLER: ekrana sabitlenen 3B sahne, kaydırdıkça ürün değişir -->
-  <section id="urunler" class="products" aria-label="Ürünlerimiz">
-    <div class="p-track" id="pTrack">
-      <div class="p-stage" id="pStage">
-        <canvas class="p-canvas" id="pCanvas" aria-hidden="true"></canvas>
-        <img class="p-still" id="pStill" src="assets/maternix-front.jpg" alt="">
-        <div class="p-ui">
-          <div class="p-top">
-            <p class="p-label">Ürünlerimiz</p>
-            <p class="p-count" aria-hidden="true"><b id="pIdx">01</b> / 03</p>
-          </div>
-          <div class="p-panels" id="pPanels" aria-live="polite"></div>
-          <div class="p-nav">
-            <button class="p-arrow" id="pPrev" type="button" aria-label="Önceki ürün"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
-            <div class="p-dots" id="pDots"></div>
-            <button class="p-arrow" id="pNext" type="button" aria-label="Sonraki ürün"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
-          </div>
-        </div>
-        <p class="p-hint" id="pHint">Kutuyu sürükleyerek çevirin. Sonraki ürün için kaydırın.</p>
-      </div>
     </div>
   </section>
 
