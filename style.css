@@ -71,11 +71,12 @@ nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;heig
 
 /* Karşılama: arka planda video, yazının arkasında yalnızca sol tarafta koyu geçiş */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:var(--ink);overflow:hidden;isolation:isolate}
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:8% 40%;z-index:-2}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 15%;z-index:-2}
 .hero-scrim{position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:
     linear-gradient(90deg,rgba(18,15,24,.86) 0%,rgba(18,15,24,.66) 30%,rgba(18,15,24,0) 56%),
-    linear-gradient(0deg,rgba(18,15,24,.55) 0%,rgba(18,15,24,0) 38%)}
+    linear-gradient(0deg,rgba(18,15,24,.55) 0%,rgba(18,15,24,0) 38%),
+    linear-gradient(180deg,rgba(18,15,24,.6) 0%,rgba(18,15,24,0) 17%)}
 .hero-in{width:100%;padding-top:140px;padding-bottom:clamp(4rem,10vh,7.5rem)}
 .hero-title{font-size:clamp(2.6rem,5.4vw,5rem);line-height:.98;max-width:12ch;margin-bottom:1.5rem}
 .hero-title span{display:block}
@@ -253,8 +254,8 @@ th{background:var(--paper)}
   nav a.btn{margin:1rem var(--gutter) 0}
 
   .hero{align-items:flex-end}
-  .hero-video{object-position:47% 30%}
-  .hero-scrim{background:linear-gradient(0deg,rgba(18,15,24,.9) 0%,rgba(18,15,24,.72) 40%,rgba(18,15,24,0) 70%)}
+  .hero-video{object-position:92% 0}
+  .hero-scrim{background:linear-gradient(0deg,rgba(18,15,24,.9) 0%,rgba(18,15,24,.72) 40%,rgba(18,15,24,0) 70%),linear-gradient(180deg,rgba(18,15,24,.5) 0%,rgba(18,15,24,0) 14%)}
   .hero-in{padding-bottom:calc(6.5rem + env(safe-area-inset-bottom))}
   .hero-title{font-size:clamp(2.3rem,10vw,3.2rem)}
   .cta .btn{flex:1;padding:0 1rem;white-space:nowrap}
