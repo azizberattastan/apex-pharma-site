@@ -102,9 +102,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/video/hero-cift-mobil-poster.jpg" media="(max-width:600px)">
-<link rel="preload" as="image" href="assets/video/hero-cift-poster.jpg" media="(min-width:601px)">
-<link rel="stylesheet" href="style.css?v=1223b">
+<link rel="stylesheet" href="style.css?v=1223e">
 </head>
 <body>
 
@@ -126,10 +124,11 @@
   <!-- KARŞILAMA -->
   <section class="hero">
     <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true">
-      <source src="assets/video/hero-cift-mobil.mp4" type="video/mp4" media="(max-width:600px)">
-      <source src="assets/video/hero-cift.mp4" type="video/mp4">
+      <source src="assets/video/hero-genc-mobil.mp4" type="video/mp4" media="(max-width:600px) and (max-aspect-ratio:12/25)">
+      <source src="assets/video/hero-genc-tablet.mp4" type="video/mp4" media="(max-width:860px)">
+      <source src="assets/video/hero-genc.mp4" type="video/mp4">
     </video>
-    <script>heroVideo.poster = matchMedia('(max-width:600px)').matches ? 'assets/video/hero-cift-mobil-poster.jpg' : 'assets/video/hero-cift-poster.jpg';</script>
+    <script>heroVideo.poster = 'assets/video/hero-genc' + (matchMedia('(max-width:600px) and (max-aspect-ratio:12/25)').matches ? '-mobil' : matchMedia('(max-width:860px)').matches ? '-tablet' : '') + '-poster.jpg';</script>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <h1 class="hero-title"><span>Sağlıklı Yaşam</span> <span>Yolculuğunuzda,</span> <span>Yanınızdayız.</span></h1>
